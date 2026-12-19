@@ -37,6 +37,9 @@ def _choice(obs, legal):
     if (first in legal and first + 1 in legal and obs[CHOICE] == option
             and obs[CHOICE + 1] == 3 and obs[CHOICE + CHOICE_WIDTH + 1] == 2):
         return first + 1 if any(obs[i + 8] for i in SLOTS) else first
+    for action in legal:
+        if first <= action < sts.ACT_CONFIRM and not obs[CHOICE + (action-first)*CHOICE_WIDTH + 3]:
+            return action
     return legal[0]
 
 
@@ -53,7 +56,7 @@ def _plays(obs, legal):
         elif action < sts.ACT_DISCARD:
             potion = int(obs[17 + (action - sts.ACT_POTION) // 5])
             if potion and sts.POTION_NAMES[potion - 1] in POTIONS:
-                yield action, "", 24  # save consumables for meaningful HP savings
+                yield action, "", 16  # save consumables for meaningful HP savings
 
 
 class WatcherCombatSearchAgent:
@@ -70,6 +73,10 @@ class WatcherCombatSearchAgent:
         self._plan = []
         self.search_stats = {"nodes_expanded": 0, "search_time_ms": 0.0}
 
+    @property
+    def has_plan(self):
+        return bool(self._plan)
+
     def select_action(self, env):
         start = perf_counter()
         self.search_stats = {"nodes_expanded": 0, "search_time_ms": 0.0}
@@ -82,6 +89,18 @@ class WatcherCombatSearchAgent:
         legal = env.mask().nonzero()[0].tolist()
         if END not in legal:
             return _choice(obs, legal)
+        # Use random effects only on the live board, never on a clone.
+        for action in legal:
+            if sts.ACT_POTION <= action < sts.ACT_DISCARD:
+                slot = (action - sts.ACT_POTION) // 5
+                potion = sts.POTION_NAMES[int(obs[17 + slot]) - 1]
+                if potion == "Fruit Juice" or (obs[PLAYER + 4] == 0 and potion in {
+                    "Regen Potion", "Cultist Potion", "Liquid Bronze", "Ancient Potion",
+                    "Power Potion", "Attack Potion", "Skill Potion", "Colorless Potion",
+                    "Blessing Of The Forge", "Entropic Brew", "Distilled Chaos",
+                    "Duplication Potion", "Swift Potion", "Dexterity Potion", "Strength Potion",
+                }):
+                    return action
         plan = self._search(env, obs, legal)
         self._plan = list(reversed(plan[1:]))
         self.search_stats["search_time_ms"] = (perf_counter() - start) * 1000
@@ -105,7 +124,7 @@ class WatcherCombatSearchAgent:
                 if name in FORCED or (warp and name):
                     # Only rough public estimates, never simulate a new turn.
                     bonus = {"Vault": 10 + 4 * incoming_damage(obs),
-                             "Meditate": 7, "Conclude": 12}.get(name, 1)
+                             "Meditate": 7, "Conclude": 17}.get(name, 1)
                     if value + bonus > best:
                         best, plan = value + bonus, line
                     continue
@@ -127,7 +146,7 @@ class WatcherCombatSearchAgent:
                                 after[DRAW:DISCARD])
                 score = evaluate(after, lost=child.lost, count_retain=not boundary) - penalty
                 if boundary:
-                    score += 3  # small option value, independent of card identity
+                    score += 8 + 8 * after[PLAYER + 3]  # small option value, independent of card identity
                 elif after[7] and len(line) < self.max_depth and best < WIN:
                     priority = score + 5 * after[PLAYER + 3]
                     heappush(queue, (-priority, nodes, child, after,

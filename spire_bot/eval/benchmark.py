@@ -98,6 +98,15 @@ def evaluate(agent: BaseAgent, seeds=TUNING_SEEDS, *, mode="full", output=None,
                 rows.append(_play(env, agent, True, max_steps))
     if not rows:
         raise ValueError("No evaluation episodes")
+    result = summarize(rows, agent.name, mode, perf_counter() - start)
+    if output is not None:
+        path = Path(output)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
+    return result
+
+
+def summarize(rows, name, mode, elapsed):
     combats = sum(r["combats"] for r in rows)
     actions = sum(r["actions"] for r in rows)
     summary = dict(
@@ -105,7 +114,7 @@ def evaluate(agent: BaseAgent, seeds=TUNING_SEEDS, *, mode="full", output=None,
         mean_hp_lost_per_combat=sum(r["hp_lost"] for r in rows) / combats if combats else None,
         combat_survival_rate=sum(r["survived"] for r in rows) / combats if combats else None,
         mean_decision_ms=1000 * sum(r["decision_seconds"] for r in rows) / actions,
-        wall_time_seconds=perf_counter() - start,
+        wall_time_seconds=elapsed,
     )
     if mode == "full":
         floors = [r["floor"] for r in rows]
@@ -113,13 +122,8 @@ def evaluate(agent: BaseAgent, seeds=TUNING_SEEDS, *, mode="full", output=None,
                        win_rate=mean(r["won"] for r in rows))
         for act in (1, 2, 3):
             summary[f"act_{act}_clear_rate"] = mean(r["acts_cleared"] >= act for r in rows)
-    result = dict(agent=agent.name, mode=mode, character="watcher", ascension=0,
+    return dict(agent=name, mode=mode, character="watcher", ascension=0,
                   final_act=False, summary=summary, runs=rows)
-    if output is not None:
-        path = Path(output)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
-    return result
 
 
 def main():

@@ -15,7 +15,7 @@ def _check_seeds(seeds):
         raise ValueError("Held-out seeds 10001..10500 are reserved for evaluation")
 
 
-def collect_imitation_dataset(teacher_agent, macro_agent, seeds, output_path, *, max_steps=5000):
+def collect_imitation_dataset(teacher_agent, macro_agent, seeds, output_path, *, max_steps=5000, require_complete=False):
     """Run A0 through Act 3. max_steps caps each run. Return decision count."""
     import sts_env
 
@@ -46,6 +46,8 @@ def collect_imitation_dataset(teacher_agent, macro_agent, seeds, output_path, *,
                 labels.append(index)
                 run_ids.append(seed)
             env.step(int(action))
+        if require_complete and not env.done:
+            raise RuntimeError(f"Unfinished trajectory at seed {seed}")
     if not states:
         raise ValueError("No combat decisions collected")
     path = Path(output_path)

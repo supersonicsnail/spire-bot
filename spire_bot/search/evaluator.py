@@ -19,9 +19,9 @@ WATER = status("LIKE_WATER")
 BLASPHEMER = status("BLASPHEMER")
 VULNERABLE = sts.MONSTER_BASE + sts.MONSTER_STATUS_NAMES.index("VULNERABLE")
 SCALING = [(status(name), weight) for name, weight in {
-    "MANTRA": .85, "STRENGTH": 3, "DEXTERITY": 2, "PLATED_ARMOR": 1,
-    "METALLICIZE": 1, "INTANGIBLE": 5, "LIKE_WATER": 1, "DEVOTION": 3,
-    "BATTLE_HYMN": 6, "VIGOR": .65, "ENERGIZED": 3, "DRAW_CARD_NEXT_TURN": 2,
+    "MANTRA": 3, "STRENGTH": 7, "DEXTERITY": 2, "PLATED_ARMOR": 1,
+    "METALLICIZE": 1, "INTANGIBLE": 5, "LIKE_WATER": 1, "DEVOTION": 10,
+    "BATTLE_HYMN": 23, "VIGOR": .65, "ENERGIZED": 3, "DRAW_CARD_NEXT_TURN": 2,
     "NEXT_TURN_BLOCK": .65, "DEVA": 6, "BUFFER": 6, "FORESIGHT": 2,
 }.items()]
 
@@ -51,20 +51,22 @@ def evaluate(obs, *, lost=False, count_retain=True):
         return WIN + 10 * hp
     damage = incoming_damage(obs)
     stance = obs[CLASS + 1]
-    value = 4 * (hp - damage)
+    value = 2.55 * (hp - damage)
     if damage >= hp or obs[BLASPHEMER]:
         value -= WIN / 2
-    if stance == CALM:
-        value += 7  # energy on exit
+    if stance == 3:
+        value += 32
+    elif stance == CALM:
+        value += 5  # energy on exit
     elif stance == WRATH:
-        value += 9 if not damage else -6 - 2 * damage
+        value += 9 if not damage else 0
     for i in SLOTS:
         if obs[i] and not obs[i + 4] and not obs[i + 5]:
             # A fixed cost per survivor rewards finishing one threat.
-            value -= 12 + obs[i + 1]
-            value += 2 * min(2, obs[i + VULNERABLE])
+            value -= 12 + obs[i + 1] + 0.75 * obs[i + 3]
+            value += 6 * min(2, obs[i + VULNERABLE])
     value += sum(obs[i] * weight for i, weight in SCALING)
-    value += 2 * obs[CLASS + 62] + 3 * obs[CLASS + 63]
+    value += 4 * obs[CLASS + 62] + 7 * obs[CLASS + 63]
     if not count_retain:
         return value
     retain = CLASS + sts.CLASS_RETAIN
