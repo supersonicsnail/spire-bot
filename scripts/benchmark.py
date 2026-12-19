@@ -28,7 +28,8 @@ def play(env, agent, combat_only):
     row = _play(env, agent, combat_only, 10000)
     if isinstance(agent, ImitationFullRunAgent):
         policy = agent.combat_agent
-        row.update(model_actions=policy.model_actions, search_actions=policy.search_actions)
+        row.update(model_actions=policy.model_actions, forced_actions=policy.forced_actions,
+                   choice_actions=policy.choice_actions)
     return row
 
 

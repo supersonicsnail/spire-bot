@@ -3,12 +3,15 @@
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 import numpy as np
 import sts_env
 import torch
 
+from spire_bot.agents.full_run import ImitationFullRunAgent
+from spire_bot.search.combat_search import WatcherCombatSearchAgent
 from spire_bot.ml.dataset import ImitationDataset, collate_fn, collect_imitation_dataset
 from spire_bot.ml.features import ACTION_DIM, STATE_DIM, encode_decision
 from spire_bot.ml.imitation_agent import ImitationWatcherCombatAgent
@@ -33,6 +36,34 @@ class PipelineTest(unittest.TestCase):
         except ImportError:
             return
         nbformat.validate(notebook)
+
+    def test_uncertain_model_never_calls_search(self):
+        env = sts_env.Env()
+        env.reset(9, 0, False, "WATCHER")
+        agent = ImitationFullRunAgent()
+        policy = agent.combat_agent
+        # Uniform logits would have triggered the old confidence fallback.
+        with torch.no_grad():
+            for parameter in policy.model.parameters():
+                parameter.zero_()
+        combat_steps = 0
+        with patch.object(WatcherCombatSearchAgent, "select_action",
+                          side_effect=AssertionError("unexpected search")):
+            while not env.done and env.steps < 80:
+                combat = bool(env.observe()[7])
+                legal = np.flatnonzero(env.mask())
+                action = agent.select_action(env)
+                if combat:
+                    combat_steps += 1
+                    if len(legal) > 1 and sts_env.ACT_END_TURN in legal:
+                        self.assertEqual(action, legal[0])
+                self.assertTrue(env.step(action))
+        self.assertGreater(policy.model_actions, 0)
+        self.assertEqual(combat_steps, policy.model_actions + policy.forced_actions
+                         + policy.choice_actions)
+        agent.reset()
+        self.assertEqual((policy.model_actions, policy.forced_actions, policy.choice_actions),
+                         (0, 0, 0))
 
     def test_pipeline(self):
         teacher = FirstLegal()

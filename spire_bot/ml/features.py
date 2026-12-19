@@ -63,7 +63,9 @@ _CARD_WIDTH = _CARD.shape[-1]
 # statuses and pooled hand card features (including unplayable cards).
 STATE_DIM = 8 + 4 + 2 + 2 + 3 + 4 + len(_STATUS) + _CARD_WIDTH + 3
 # Six action types, card/potion, upgraded/cost/selected, target and intent.
-ACTION_DIM = 6 + _CARD_WIDTH + 3 + 6 + len(sim.INTENT_NAMES)
+ACTION_DIM = 6 + _CARD_WIDTH + 3 + 6 + len(sim.INTENT_NAMES) + 12
+_VULN = sim.MONSTER_BASE + sim.MONSTER_STATUS_NAMES.index("VULNERABLE")
+_FACT = {name: i for i, name in enumerate(sim.CARD_FACT_NAMES)}
 
 
 def _block(obs, name):
@@ -104,6 +106,18 @@ def encode_decision(env, obs=None, legal=None):
         dtype=np.float32,
     )
 
+    # Approximate tactical quantities from visible stats only. No clone or step.
+    stance = int(watcher[1])
+    multiplier = (1, 1, 2, 3)[stance]
+    strength, dexterity, weak, frail = player[_STATUS[:4]]
+    need = max(0, incoming.sum() - player[2])
+    facts = sim.CARD_FACTS[hand[:, 1].astype(int), hand[:, 0].astype(int) - 1]
+    attacks = []
+    for i in range(int(player[5])):
+        base = facts[i, _FACT["damage"]]
+        if base > 0 and hand[i, 2] >= 0:
+            hits = max(1, facts[i, _FACT["hits"]])
+            attacks.append((i, hand[i, 2], max(0, base + strength) * hits))
     rows = np.zeros((len(legal), ACTION_DIM), np.float32)
     end = 6 + _CARD_WIDTH
     for action, row in zip(legal.tolist(), rows):
@@ -113,7 +127,27 @@ def encode_decision(env, obs=None, legal=None):
             h, t = divmod(action, 5)
             row[6:end] = cards[h]
             row[end : end + 2] = hand[h, 1], hand[h, 2] / 3
+            fact = facts[h]
+            budget = player[3] - max(0, hand[h, 2])
+            if stance == 1 and (fact[_FACT["wrath"]] or fact[_FACT["exit_stance"]]):
+                budget += 2
+            block = fact[_FACT["block"]]
+            if block:
+                block = max(0, int((block + dexterity) * (.75 if frail else 1)))
+            follow = sum(d for i, cost, d in attacks if i != h and cost <= budget)
+            row[-12:-6] = (budget / 3, follow / 20, min(need, block) / 10,
+                           max(0, need - block) / 20, need > 0, need >= player[0])
             if hand[h, 4]:
+                enemy = enemies[t]
+                hp = enemy[1] + enemy[3]
+                scale = (.75 if weak else 1) * (1.5 if enemy[_VULN] else 1)
+                raw = next((d for i, _, d in attacks if i == h), 0)
+                damage = int(raw * multiplier * scale)
+                next_mult = 2 if fact[_FACT["wrath"]] else multiplier
+                potential = damage + follow * next_mult * scale
+                row[-6:] = (damage / 20, min(hp, damage) / 20, damage >= hp,
+                            potential >= hp, max(0, hp - damage) / 40,
+                            incoming[t] / 20 if damage >= hp else 0)
                 target = t
         elif action < sim.ACT_END_TURN:
             drink = action < sim.ACT_DISCARD
@@ -143,5 +177,5 @@ def encode_decision(env, obs=None, legal=None):
                 m[9] / 5,
                 incoming[target] / 30,
             )
-            row[end + 9 :] = _INTENTS[int(m[7])]
+            row[end + 9 : -12] = _INTENTS[int(m[7])]
     return state, rows, legal

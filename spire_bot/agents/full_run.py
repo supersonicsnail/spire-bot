@@ -11,4 +11,4 @@ class SearchFullRunAgent(CompositeAgent):
 class ImitationFullRunAgent(CompositeAgent):
     def __init__(self, checkpoint="artifacts/watcher_imitation_best.pt"):
         from spire_bot.ml.imitation_agent import ImitationWatcherCombatAgent
-        super().__init__(ImitationWatcherCombatAgent(checkpoint, confidence=.62), WatcherMacroAgent())
+        super().__init__(ImitationWatcherCombatAgent(checkpoint), WatcherMacroAgent())

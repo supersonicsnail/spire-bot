@@ -4,18 +4,20 @@
 
 Can a small neural network learn to play a deck-building game by watching a slower search algorithm? This project tests that question in *Slay the Spire*. The Watcher can enter Wrath to double her attack damage, but incoming attacks double too. A good move depends on whether the rest of the hand can finish the fight or get her out of Wrath.
 
-**Search won 5 of 500 runs** and lost **34.8% less HP** than Scripted in matched fights. The Imitation hybrid averaged **24.90 floors** and took **65% of Search’s time** per combat action.
+**Search won 5 of 500 runs** and lost **34.8% less HP** than Scripted in matched fights. Imitation averaged **21.33 floors** and took **58% of Search’s time** per combat action.
+
+Without a search fallback, Imitation won once and Scripted never won. Imitation reached 1.17 more floors on average and lost 13.18% less HP in matched fights. Across full runs, it lost 1.38% more HP per fight than Scripted. One win is too little evidence to claim a reliable win-rate advantage.
 
 ## Full runs
 
-Each policy played the same **500 previously unseen seeds** (10001–10500) through the Act 3 boss. Clear rates use all 500 starts as the denominator. The Heart is disabled.
+Each policy played the same **500 held-out seeds** (10001–10500) through the Act 3 boss. Clear rates use all 500 starts as the denominator. The Heart is disabled. These seeds were excluded from training and tuning. This rerun uses the same test set as the earlier hybrid benchmark.
 
 | Policy | Act 1 | Act 2 | Act 3 win | Mean floor | Median | HP lost/fight | Survival | ms/action |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Random | 0.0% | 0.0% | 0.0% | 3.32 | 3 | 29.814 | 59.54% | 0.0083 |
-| Scripted | 49.0% | 3.0% | 0.0% | 20.16 | 16 | 12.104 | 91.00% | 0.1836 |
-| Search | 78.4% | 22.0% | 1.0% | 27.89 | 29 | 11.088 | 93.39% | 0.9729 |
-| Imitation | 70.4% | 13.8% | 0.2% | 24.90 | 24 | 11.551 | 92.58% | 0.6408 |
+| Scripted | 49.0% | 3.0% | 0.0% | 20.16 | 16 | 12.104 | 91.00% | 0.1828 |
+| Search | 78.4% | 22.0% | 1.0% | 27.89 | 29 | 11.088 | 93.39% | 0.9796 |
+| Imitation | 56.0% | 7.2% | 0.2% | 21.33 | 21 | 12.271 | 91.50% | 0.5731 |
 
 ![Act clear rates and mean floor for the four policies](docs/charts/fullrun_progression.png)
 
@@ -26,9 +28,9 @@ Across full runs, Search reduced mean HP loss by 8.39%, below the 20% target. St
 | Policy | HP lost/fight | HP reduction vs Scripted | Survival | ms/action |
 |---|---:|---:|---:|---:|
 | Random | 36.022 | -147.98% | 56.6% | 0.0092 |
-| Scripted | 14.526 | 0.00% | 84.0% | 0.2124 |
-| Search | 9.474 | 34.78% | 94.0% | 1.2262 |
-| Imitation | 10.764 | 25.90% | 92.0% | 0.7952 |
+| Scripted | 14.526 | 0.00% | 84.0% | 0.2058 |
+| Search | 9.474 | 34.78% | 94.0% | 1.2300 |
+| Imitation | 12.612 | 13.18% | 89.8% | 0.7168 |
 
 ![HP loss and survival for matched fights](docs/charts/combat_hp_and_survival.png)
 
@@ -39,15 +41,15 @@ HP loss is the positive part of starting HP minus post-fight HP, before rewards 
 - **Random** samples legal actions with a resettable random stream. It also makes random map and reward choices.
 - **Scripted** ranks immediate damage, defense and stance changes. It shares the [macro policy](spire_bot/macro/watcher_macro.py) with Search and Imitation. This policy scores visible paths, shop offers, deck changes, rest sites and events.
 - **Search** uses [best-first search](spire_bot/search/combat_search.py) over simulator clones, evaluating up to 128 candidate moves at depth up to 10 per plan. It values lethal damage, incoming attacks, block, stance and scaling powers. It scores End Turn without stepping into the next turn. Draws and choices stop a branch, and the bot replans from the live observation. Cached moves require an exact observation match.
-- **Imitation** uses a [PyTorch scorer](spire_bot/ml/model.py) for each state–action pair. A shared state projection combines with each legal candidate projection. Two SiLU stages produce a scalar score. Padding is masked during training. The benchmark uses a **hybrid**. When the largest softmax probability falls below 0.62, a 40-node search supplies a plan. Otherwise the network picks the highest score. A fixed handler completes selection prompts. In the matched fights, the network selected 2,862 actions and search supplied 5,029, including cached moves. Forced moves and selection prompts account for the remaining 1,091.
+- **Imitation** uses a [PyTorch scorer](spire_bot/ml/model.py) for each state–action pair. A shared state projection combines with each legal candidate projection. Two SiLU stages produce a scalar score. Padding is masked during training. The network picks the highest score even when scores are close. It never calls Search. In matched fights the network made 7,727 decisions, 859 moves were forced and a fixed handler resolved 280 selection prompts.
 
-On development seeds 1–100, disabling the fallback produced a mean floor of 20.99, below Scripted’s 21.88. The hybrid reached 25.24. The held-out results measure the hybrid, so they cannot establish that the network alone beats Scripted.
+The earlier hybrid used a search fallback for uncertain predictions. With that fallback disabled, the original network averaged 20.99 floors on development seeds 1–100, below Scripted’s 21.88. The retrained network averaged 22.43 floors on those same development seeds. It adds 12 features computed from the visible hand and board, including estimated damage, useful block and energy after a play. The follow-up damage estimate counts attacks affordable individually, so it can overstate what fits in a turn.
 
 ## Learning from Search
 
 The teacher generated **156,167 non-forced combat decisions** on development seeds 1–600. A seeded split assigned 480 whole runs to training and 120 to validation. AdamW trained for 40 epochs on the local NVIDIA GPU with cosine learning-rate decay. The lowest validation cross-entropy selected the [checkpoint](artifacts/watcher_imitation_best.pt).
 
-At epoch 37, the model matched the teacher on 72.85% of validation decisions. The plot compares policy latency in matched fights with the learning curves.
+At epoch 40, the model matched the teacher on 76.18% of validation decisions. The plot compares policy latency in matched fights with the learning curves.
 
 ![Matched combat latency versus HP loss, and teacher agreement by epoch](docs/charts/ml_speed_vs_quality.png)
 
