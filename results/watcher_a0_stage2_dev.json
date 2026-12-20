@@ -1,0 +1,1807 @@
+{
+ "description": "Stage 2 hill-climb on dev seeds 1-100 (SearchFullRunAgent, A0 Watcher).",
+ "baselines": {
+  "v1": {
+   "win_rate": 0.04,
+   "mean_floor": 29.65
+  },
+  "stage1": {
+   "win_rate": 0.08,
+   "act_1_clear_rate": 0.81,
+   "act_2_clear_rate": 0.31,
+   "act_3_clear_rate": 0.08,
+   "mean_floor": 32.27
+  }
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "label": "r1 macro: neow, thresholds, relics, elites, smith",
+   "summary": {
+    "episodes": 100,
+    "win_rate": 0.05,
+    "act_1_clear_rate": 0.85,
+    "act_2_clear_rate": 0.33,
+    "act_3_clear_rate": 0.05,
+    "mean_floor": 32.39,
+    "median_floor": 33.0,
+    "boss_deaths": 44,
+    "elite_deaths": 19,
+    "hallway_deaths": 30,
+    "mean_decision_ms": 2.7958103816569033,
+    "truncation_rate": 0.1634280019930244,
+    "hard_truncation_rate": 0.16933391003460208,
+    "mean_upgrades": 5.61,
+    "mean_deck_size": 23.58,
+    "died_with_potions": 51,
+    "top_killers": [
+     [
+      "Collector",
+      14
+     ],
+     [
+      "Automaton",
+      9
+     ],
+     [
+      "Champ",
+      6
+     ],
+     [
+      "Writhing Mass",
+      6
+     ],
+     [
+      "Gremlin Nob",
+      5
+     ],
+     [
+      "Donu And Deca",
+      5
+     ],
+     [
+      "Three Cultist",
+      5
+     ],
+     [
+      "The Guardian",
+      4
+     ],
+     [
+      "Cultist And Chosen",
+      4
+     ],
+     [
+      "Slavers",
+      4
+     ],
+     [
+      "Chosen And Byrds",
+      3
+     ],
+     [
+      "Snake Plant",
+      3
+     ]
+    ],
+    "neow": [
+     [
+      "Neows Lament",
+      16
+     ],
+     [
+      "Whetstone",
+      4
+     ],
+     [
+      "Meal Ticket",
+      3
+     ],
+     [
+      "Bag Of Marbles",
+      2
+     ],
+     [
+      "Regal Pillow",
+      2
+     ],
+     [
+      "Damaru",
+      1
+     ],
+     [
+      "Potion Belt",
+      1
+     ],
+     [
+      "Prayer Wheel",
+      1
+     ]
+    ],
+    "wall_time_seconds": 18.1466228159843
+   }
+  },
+  {
+   "round": 2,
+   "label": "r2 evaluator+potions+search (items 4-6)",
+   "summary": {
+    "episodes": 100,
+    "win_rate": 0.03,
+    "act_1_clear_rate": 0.82,
+    "act_2_clear_rate": 0.34,
+    "act_3_clear_rate": 0.03,
+    "mean_floor": 32.65,
+    "median_floor": 33.0,
+    "boss_deaths": 53,
+    "elite_deaths": 14,
+    "hallway_deaths": 28,
+    "mean_decision_ms": 3.454008663991057,
+    "truncation_rate": 0.12224465078724263,
+    "hard_truncation_rate": 0.08071955719557196,
+    "mean_upgrades": 5.63,
+    "mean_deck_size": 23.79,
+    "died_with_potions": 16,
+    "top_killers": [
+     [
+      "Collector",
+      13
+     ],
+     [
+      "Automaton",
+      9
+     ],
+     [
+      "Champ",
+      8
+     ],
+     [
+      "Writhing Mass",
+      7
+     ],
+     [
+      "Hexaghost",
+      7
+     ],
+     [
+      "Awakened One",
+      5
+     ],
+     [
+      "Three Cultist",
+      5
+     ],
+     [
+      "Donu And Deca",
+      4
+     ],
+     [
+      "Gremlin Nob",
+      4
+     ],
+     [
+      "Transient",
+      4
+     ],
+     [
+      "The Guardian",
+      3
+     ],
+     [
+      "Reptomancer",
+      2
+     ]
+    ],
+    "neow": [
+     [
+      "Neows Lament",
+      16
+     ],
+     [
+      "Whetstone",
+      4
+     ],
+     [
+      "Meal Ticket",
+      3
+     ],
+     [
+      "Bag Of Marbles",
+      2
+     ],
+     [
+      "Regal Pillow",
+      2
+     ],
+     [
+      "Damaru",
+      1
+     ],
+     [
+      "Potion Belt",
+      1
+     ],
+     [
+      "Prayer Wheel",
+      1
+     ]
+    ],
+    "wall_time_seconds": 24.03908863500692
+   }
+  },
+  {
+   "round": 3,
+   "label": "r3 wrath next-turn risk from public piles",
+   "summary": {
+    "episodes": 100,
+    "win_rate": 0.02,
+    "act_1_clear_rate": 0.77,
+    "act_2_clear_rate": 0.24,
+    "act_3_clear_rate": 0.02,
+    "mean_floor": 30.15,
+    "median_floor": 33.0,
+    "boss_deaths": 53,
+    "elite_deaths": 16,
+    "hallway_deaths": 29,
+    "mean_decision_ms": 4.095919784748013,
+    "truncation_rate": 0.1278538812785388,
+    "hard_truncation_rate": 0.07824690224873795,
+    "mean_upgrades": 5.46,
+    "mean_smiths": 3.23,
+    "mean_rests": 5.52,
+    "act1_elites": 1.46,
+    "mean_deck_size": 22.95,
+    "died_with_potions": 17,
+    "top_killers": [
+     [
+      "Automaton",
+      12
+     ],
+     [
+      "Champ",
+      11
+     ],
+     [
+      "Collector",
+      9
+     ],
+     [
+      "Hexaghost",
+      8
+     ],
+     [
+      "Gremlin Nob",
+      6
+     ],
+     [
+      "Three Cultist",
+      6
+     ],
+     [
+      "Writhing Mass",
+      5
+     ],
+     [
+      "Slime Boss",
+      3
+     ],
+     [
+      "Slavers",
+      3
+     ],
+     [
+      "The Guardian",
+      3
+     ],
+     [
+      "Cultist And Chosen",
+      3
+     ],
+     [
+      "Awakened One",
+      3
+     ]
+    ],
+    "neow": [
+     [
+      "Neows Lament",
+      16
+     ],
+     [
+      "Whetstone",
+      4
+     ],
+     [
+      "Meal Ticket",
+      3
+     ],
+     [
+      "Bag Of Marbles",
+      2
+     ],
+     [
+      "Regal Pillow",
+      2
+     ],
+     [
+      "Damaru",
+      1
+     ],
+     [
+      "Potion Belt",
+      1
+     ],
+     [
+      "Prayer Wheel",
+      1
+     ]
+    ],
+    "wall_time_seconds": 27.926668608997716
+   }
+  },
+  {
+   "round": 4,
+   "label": "r4 enemy strength term, public threat table, Vault fix",
+   "summary": {
+    "episodes": 100,
+    "win_rate": 0.02,
+    "act_1_clear_rate": 0.8,
+    "act_2_clear_rate": 0.29,
+    "act_3_clear_rate": 0.02,
+    "mean_floor": 31.64,
+    "median_floor": 33.0,
+    "boss_deaths": 57,
+    "elite_deaths": 11,
+    "hallway_deaths": 29,
+    "mean_decision_ms": 4.293458317169716,
+    "truncation_rate": 0.12616859768278066,
+    "hard_truncation_rate": 0.07944432385500326,
+    "mean_upgrades": 5.58,
+    "mean_smiths": 3.32,
+    "mean_rests": 5.85,
+    "act1_elites": 1.48,
+    "mean_deck_size": 23.24,
+    "died_with_potions": 16,
+    "top_killers": [
+     [
+      "Automaton",
+      15
+     ],
+     [
+      "Collector",
+      9
+     ],
+     [
+      "Champ",
+      8
+     ],
+     [
+      "Hexaghost",
+      7
+     ],
+     [
+      "Three Cultist",
+      6
+     ],
+     [
+      "Writhing Mass",
+      6
+     ],
+     [
+      "Slime Boss",
+      5
+     ],
+     [
+      "Awakened One",
+      5
+     ],
+     [
+      "Giant Head",
+      4
+     ],
+     [
+      "The Guardian",
+      4
+     ],
+     [
+      "Transient",
+      3
+     ],
+     [
+      "Chosen And Byrds",
+      3
+     ]
+    ],
+    "neow": [
+     [
+      "Neows Lament",
+      16
+     ],
+     [
+      "Whetstone",
+      4
+     ],
+     [
+      "Meal Ticket",
+      3
+     ],
+     [
+      "Bag Of Marbles",
+      2
+     ],
+     [
+      "Regal Pillow",
+      2
+     ],
+     [
+      "Damaru",
+      1
+     ],
+     [
+      "Potion Belt",
+      1
+     ],
+     [
+      "Prayer Wheel",
+      1
+     ]
+    ],
+    "wall_time_seconds": 30.14658147501177
+   }
+  },
+  {
+   "round": 5,
+   "label": "r5 public mid-turn boundary scoring (Rushdown/Tantrum Wrath lines), no post-draw pile reads",
+   "summary": {
+    "episodes": 100,
+    "win_rate": 0.05,
+    "act_1_clear_rate": 0.91,
+    "act_2_clear_rate": 0.48,
+    "act_3_clear_rate": 0.05,
+    "mean_floor": 36.48,
+    "median_floor": 33.0,
+    "boss_deaths": 51,
+    "elite_deaths": 12,
+    "hallway_deaths": 30,
+    "mean_decision_ms": 5.919303404272014,
+    "truncation_rate": 0.12561328046239667,
+    "hard_truncation_rate": 0.07599405425492382,
+    "mean_upgrades": 6.23,
+    "mean_smiths": 3.98,
+    "mean_rests": 6.64,
+    "act1_elites": 1.49,
+    "mean_deck_size": 24.97,
+    "died_with_potions": 19,
+    "top_killers": [
+     [
+      "Automaton",
+      12
+     ],
+     [
+      "Donu And Deca",
+      10
+     ],
+     [
+      "Writhing Mass",
+      9
+     ],
+     [
+      "Collector",
+      9
+     ],
+     [
+      "Champ",
+      7
+     ],
+     [
+      "Time Eater",
+      4
+     ],
+     [
+      "Hexaghost",
+      4
+     ],
+     [
+      "Four Shapes",
+      3
+     ],
+     [
+      "Slime Boss",
+      3
+     ],
+     [
+      "Nemesis",
+      3
+     ],
+     [
+      "Transient",
+      3
+     ],
+     [
+      "Giant Head",
+      3
+     ]
+    ],
+    "neow": [
+     [
+      "Neows Lament",
+      16
+     ],
+     [
+      "Whetstone",
+      4
+     ],
+     [
+      "Meal Ticket",
+      3
+     ],
+     [
+      "Bag Of Marbles",
+      2
+     ],
+     [
+      "Regal Pillow",
+      2
+     ],
+     [
+      "Damaru",
+      1
+     ],
+     [
+      "Potion Belt",
+      1
+     ],
+     [
+      "Prayer Wheel",
+      1
+     ]
+    ],
+    "wall_time_seconds": 47.20506116299657
+   }
+  },
+  {
+   "round": 6,
+   "label": "r6 Writhing Mass reactive reroll, Vault forfeits hand",
+   "summary": {
+    "episodes": 100,
+    "win_rate": 0.04,
+    "act_1_clear_rate": 0.91,
+    "act_2_clear_rate": 0.52,
+    "act_3_clear_rate": 0.04,
+    "mean_floor": 36.94,
+    "median_floor": 38.0,
+    "boss_deaths": 47,
+    "elite_deaths": 12,
+    "hallway_deaths": 34,
+    "mean_decision_ms": 5.967080958308261,
+    "truncation_rate": 0.12632837407013814,
+    "hard_truncation_rate": 0.07720724048762467,
+    "mean_upgrades": 6.32,
+    "mean_smiths": 3.99,
+    "mean_rests": 6.71,
+    "act1_elites": 1.49,
+    "mean_deck_size": 25.05,
+    "died_with_potions": 20,
+    "top_killers": [
+     [
+      "Writhing Mass",
+      13
+     ],
+     [
+      "Automaton",
+      10
+     ],
+     [
+      "Donu And Deca",
+      8
+     ],
+     [
+      "Champ",
+      7
+     ],
+     [
+      "Collector",
+      7
+     ],
+     [
+      "Time Eater",
+      6
+     ],
+     [
+      "Nemesis",
+      4
+     ],
+     [
+      "Hexaghost",
+      4
+     ],
+     [
+      "Slime Boss",
+      3
+     ],
+     [
+      "Jaw Worm Horde",
+      3
+     ],
+     [
+      "Transient",
+      3
+     ],
+     [
+      "Reptomancer",
+      2
+     ]
+    ],
+    "neow": [
+     [
+      "Neows Lament",
+      16
+     ],
+     [
+      "Whetstone",
+      4
+     ],
+     [
+      "Meal Ticket",
+      3
+     ],
+     [
+      "Bag Of Marbles",
+      2
+     ],
+     [
+      "Regal Pillow",
+      2
+     ],
+     [
+      "Damaru",
+      1
+     ],
+     [
+      "Potion Belt",
+      1
+     ],
+     [
+      "Prayer Wheel",
+      1
+     ]
+    ],
+    "wall_time_seconds": 47.968578456988325
+   }
+  },
+  {
+   "round": 7,
+   "label": "r7 public intent fix: Writhing Mass Wither 10 dmg (sim shows 0x0)",
+   "summary": {
+    "episodes": 100,
+    "win_rate": 0.04,
+    "act_1_clear_rate": 0.91,
+    "act_2_clear_rate": 0.52,
+    "act_3_clear_rate": 0.04,
+    "mean_floor": 36.85,
+    "median_floor": 38.0,
+    "boss_deaths": 45,
+    "elite_deaths": 12,
+    "hallway_deaths": 36,
+    "mean_decision_ms": 6.040099234381122,
+    "truncation_rate": 0.12653603454001994,
+    "hard_truncation_rate": 0.07778399552322328,
+    "mean_upgrades": 6.29,
+    "mean_smiths": 3.95,
+    "mean_rests": 6.67,
+    "act1_elites": 1.49,
+    "mean_deck_size": 25.02,
+    "died_with_potions": 20,
+    "top_killers": [
+     [
+      "Writhing Mass",
+      15
+     ],
+     [
+      "Automaton",
+      10
+     ],
+     [
+      "Champ",
+      7
+     ],
+     [
+      "Donu And Deca",
+      7
+     ],
+     [
+      "Collector",
+      7
+     ],
+     [
+      "Time Eater",
+      5
+     ],
+     [
+      "Nemesis",
+      4
+     ],
+     [
+      "Hexaghost",
+      4
+     ],
+     [
+      "Slime Boss",
+      3
+     ],
+     [
+      "Jaw Worm Horde",
+      3
+     ],
+     [
+      "Transient",
+      3
+     ],
+     [
+      "Reptomancer",
+      2
+     ]
+    ],
+    "neow": [
+     [
+      "Neows Lament",
+      16
+     ],
+     [
+      "Whetstone",
+      4
+     ],
+     [
+      "Meal Ticket",
+      3
+     ],
+     [
+      "Bag Of Marbles",
+      2
+     ],
+     [
+      "Regal Pillow",
+      2
+     ],
+     [
+      "Damaru",
+      1
+     ],
+     [
+      "Potion Belt",
+      1
+     ],
+     [
+      "Prayer Wheel",
+      1
+     ]
+    ],
+    "wall_time_seconds": 48.31656708300579
+   }
+  },
+  {
+   "round": 8,
+   "label": "r8 reactive attacks stepped, reroll replaced by public average",
+   "summary": {
+    "episodes": 100,
+    "win_rate": 0.06,
+    "act_1_clear_rate": 0.91,
+    "act_2_clear_rate": 0.52,
+    "act_3_clear_rate": 0.06,
+    "mean_floor": 37.64,
+    "median_floor": 38.0,
+    "boss_deaths": 55,
+    "elite_deaths": 13,
+    "hallway_deaths": 23,
+    "mean_decision_ms": 6.38591527267634,
+    "truncation_rate": 0.1285024154589372,
+    "hard_truncation_rate": 0.07905489429738852,
+    "mean_upgrades": 6.37,
+    "mean_smiths": 4.02,
+    "mean_rests": 6.89,
+    "act1_elites": 1.49,
+    "mean_deck_size": 25.33,
+    "died_with_potions": 17,
+    "top_killers": [
+     [
+      "Donu And Deca",
+      10
+     ],
+     [
+      "Automaton",
+      10
+     ],
+     [
+      "Awakened One",
+      8
+     ],
+     [
+      "Champ",
+      7
+     ],
+     [
+      "Collector",
+      7
+     ],
+     [
+      "Nemesis",
+      5
+     ],
+     [
+      "Time Eater",
+      5
+     ],
+     [
+      "Transient",
+      4
+     ],
+     [
+      "Hexaghost",
+      4
+     ],
+     [
+      "Slime Boss",
+      3
+     ],
+     [
+      "Jaw Worm Horde",
+      2
+     ],
+     [
+      "Reptomancer",
+      2
+     ]
+    ],
+    "neow": [
+     [
+      "Neows Lament",
+      16
+     ],
+     [
+      "Whetstone",
+      4
+     ],
+     [
+      "Meal Ticket",
+      3
+     ],
+     [
+      "Bag Of Marbles",
+      2
+     ],
+     [
+      "Regal Pillow",
+      2
+     ],
+     [
+      "Damaru",
+      1
+     ],
+     [
+      "Potion Belt",
+      1
+     ],
+     [
+      "Prayer Wheel",
+      1
+     ]
+    ],
+    "wall_time_seconds": 52.57440271001542
+   }
+  },
+  {
+   "round": 9,
+   "label": "r9 macro: slower pick threshold growth, energy boss relics",
+   "summary": {
+    "episodes": 100,
+    "win_rate": 0.12,
+    "act_1_clear_rate": 0.91,
+    "act_2_clear_rate": 0.54,
+    "act_3_clear_rate": 0.12,
+    "mean_floor": 38.77,
+    "median_floor": 40.0,
+    "boss_deaths": 56,
+    "elite_deaths": 11,
+    "hallway_deaths": 19,
+    "mean_decision_ms": 6.085877967890079,
+    "truncation_rate": 0.12638623326959847,
+    "hard_truncation_rate": 0.08197855413351782,
+    "mean_upgrades": 6.77,
+    "mean_smiths": 4.21,
+    "mean_rests": 7.17,
+    "act1_elites": 1.49,
+    "mean_deck_size": 26.09,
+    "died_with_potions": 12,
+    "top_killers": [
+     [
+      "Automaton",
+      11
+     ],
+     [
+      "Donu And Deca",
+      9
+     ],
+     [
+      "Collector",
+      9
+     ],
+     [
+      "Time Eater",
+      7
+     ],
+     [
+      "Champ",
+      6
+     ],
+     [
+      "Awakened One",
+      6
+     ],
+     [
+      "Hexaghost",
+      5
+     ],
+     [
+      "Writhing Mass",
+      4
+     ],
+     [
+      "Nemesis",
+      3
+     ],
+     [
+      "Giant Head",
+      3
+     ],
+     [
+      "Slime Boss",
+      2
+     ],
+     [
+      "Maw",
+      2
+     ]
+    ],
+    "neow": [
+     [
+      "Neows Lament",
+      16
+     ],
+     [
+      "Whetstone",
+      4
+     ],
+     [
+      "Meal Ticket",
+      3
+     ],
+     [
+      "Bag Of Marbles",
+      2
+     ],
+     [
+      "Regal Pillow",
+      2
+     ],
+     [
+      "Damaru",
+      1
+     ],
+     [
+      "Potion Belt",
+      1
+     ],
+     [
+      "Prayer Wheel",
+      1
+     ]
+    ],
+    "wall_time_seconds": 51.81709385299473
+   }
+  },
+  {
+   "round": 10,
+   "label": "r10 phase-aware boss threats (Champ Execute, Hyper Beam), boss doom at 75% HP",
+   "summary": {
+    "episodes": 100,
+    "win_rate": 0.13,
+    "act_1_clear_rate": 0.89,
+    "act_2_clear_rate": 0.49,
+    "act_3_clear_rate": 0.13,
+    "mean_floor": 37.44,
+    "median_floor": 33.0,
+    "boss_deaths": 54,
+    "elite_deaths": 11,
+    "hallway_deaths": 20,
+    "mean_decision_ms": 6.383889410361755,
+    "truncation_rate": 0.12714570858283433,
+    "hard_truncation_rate": 0.08124103299856528,
+    "mean_upgrades": 6.55,
+    "mean_smiths": 4.03,
+    "mean_rests": 6.9,
+    "act1_elites": 1.49,
+    "mean_deck_size": 25.81,
+    "died_with_potions": 13,
+    "top_killers": [
+     [
+      "Automaton",
+      13
+     ],
+     [
+      "Collector",
+      10
+     ],
+     [
+      "Champ",
+      7
+     ],
+     [
+      "Donu And Deca",
+      7
+     ],
+     [
+      "Time Eater",
+      5
+     ],
+     [
+      "Hexaghost",
+      5
+     ],
+     [
+      "Writhing Mass",
+      4
+     ],
+     [
+      "Slime Boss",
+      3
+     ],
+     [
+      "Nemesis",
+      3
+     ],
+     [
+      "Maw",
+      3
+     ],
+     [
+      "Giant Head",
+      3
+     ],
+     [
+      "Spire Growth",
+      2
+     ]
+    ],
+    "neow": [
+     [
+      "Neows Lament",
+      16
+     ],
+     [
+      "Whetstone",
+      4
+     ],
+     [
+      "Meal Ticket",
+      3
+     ],
+     [
+      "Bag Of Marbles",
+      2
+     ],
+     [
+      "Regal Pillow",
+      2
+     ],
+     [
+      "Damaru",
+      1
+     ],
+     [
+      "Potion Belt",
+      1
+     ],
+     [
+      "Prayer Wheel",
+      1
+     ]
+    ],
+    "wall_time_seconds": 52.33101328401244
+   }
+  },
+  {
+   "round": 11,
+   "label": "r11 save potions for bosses (hallway 35, elite 12), shop potions into free slots, skip orb potions",
+   "summary": {
+    "episodes": 100,
+    "win_rate": 0.1,
+    "act_1_clear_rate": 0.89,
+    "act_2_clear_rate": 0.54,
+    "act_3_clear_rate": 0.1,
+    "mean_floor": 38.57,
+    "median_floor": 40.0,
+    "boss_deaths": 63,
+    "elite_deaths": 6,
+    "hallway_deaths": 20,
+    "mean_decision_ms": 7.029621510844307,
+    "truncation_rate": 0.14162201656113005,
+    "hard_truncation_rate": 0.0855641320413861,
+    "mean_upgrades": 6.5,
+    "mean_smiths": 4.19,
+    "mean_rests": 7.25,
+    "act1_elites": 1.51,
+    "mean_deck_size": 25.94,
+    "died_with_potions": 16,
+    "top_killers": [
+     [
+      "Automaton",
+      12
+     ],
+     [
+      "Collector",
+      10
+     ],
+     [
+      "Awakened One",
+      9
+     ],
+     [
+      "Donu And Deca",
+      9
+     ],
+     [
+      "Champ",
+      7
+     ],
+     [
+      "Time Eater",
+      6
+     ],
+     [
+      "Writhing Mass",
+      5
+     ],
+     [
+      "Hexaghost",
+      5
+     ],
+     [
+      "Slime Boss",
+      3
+     ],
+     [
+      "Maw",
+      3
+     ],
+     [
+      "The Guardian",
+      2
+     ],
+     [
+      "Nemesis",
+      2
+     ]
+    ],
+    "neow": [
+     [
+      "Neows Lament",
+      16
+     ],
+     [
+      "Whetstone",
+      4
+     ],
+     [
+      "Meal Ticket",
+      3
+     ],
+     [
+      "Bag Of Marbles",
+      2
+     ],
+     [
+      "Regal Pillow",
+      2
+     ],
+     [
+      "Damaru",
+      1
+     ],
+     [
+      "Potion Belt",
+      1
+     ],
+     [
+      "Prayer Wheel",
+      1
+     ]
+    ],
+    "wall_time_seconds": 59.14064136799425
+   }
+  },
+  {
+   "round": 12,
+   "label": "r12 reviving AO/Darkling + Ritual in enemy strength",
+   "summary": {
+    "episodes": 100,
+    "win_rate": 0.1,
+    "act_1_clear_rate": 0.89,
+    "act_2_clear_rate": 0.55,
+    "act_3_clear_rate": 0.1,
+    "mean_floor": 38.6,
+    "median_floor": 40.5,
+    "boss_deaths": 62,
+    "elite_deaths": 7,
+    "hallway_deaths": 20,
+    "mean_decision_ms": 9.329966588859085,
+    "truncation_rate": 0.1403391070992925,
+    "hard_truncation_rate": 0.08622675662333389,
+    "mean_upgrades": 6.39,
+    "mean_smiths": 4.17,
+    "mean_rests": 7.25,
+    "act1_elites": 1.5,
+    "mean_deck_size": 25.94,
+    "died_with_potions": 18,
+    "top_killers": [
+     [
+      "Donu And Deca",
+      11
+     ],
+     [
+      "Automaton",
+      11
+     ],
+     [
+      "Awakened One",
+      10
+     ],
+     [
+      "Collector",
+      10
+     ],
+     [
+      "Writhing Mass",
+      5
+     ],
+     [
+      "Time Eater",
+      5
+     ],
+     [
+      "Hexaghost",
+      5
+     ],
+     [
+      "Champ",
+      5
+     ],
+     [
+      "Slime Boss",
+      3
+     ],
+     [
+      "Maw",
+      3
+     ],
+     [
+      "Three Cultist",
+      2
+     ],
+     [
+      "The Guardian",
+      2
+     ]
+    ],
+    "neow": [
+     [
+      "Neows Lament",
+      16
+     ],
+     [
+      "Whetstone",
+      4
+     ],
+     [
+      "Meal Ticket",
+      3
+     ],
+     [
+      "Bag Of Marbles",
+      2
+     ],
+     [
+      "Regal Pillow",
+      2
+     ],
+     [
+      "Damaru",
+      1
+     ],
+     [
+      "Potion Belt",
+      1
+     ],
+     [
+      "Prayer Wheel",
+      1
+     ]
+    ],
+    "wall_time_seconds": 77.55434167999192
+   }
+  },
+  {
+   "round": 13,
+   "label": "r13 stage2b combat: Donu priority, AO Curiosity, Time Warp clip, Hyper Beam/Champ/Collector guards, public boundary (known plays, draw-exit odds, Tantrum stepped)",
+   "summary": {
+    "episodes": 100,
+    "win_rate": 0.22,
+    "act_1_clear_rate": 0.94,
+    "act_2_clear_rate": 0.66,
+    "act_3_clear_rate": 0.22,
+    "mean_floor": 41.91,
+    "median_floor": 47.5,
+    "boss_deaths": 54,
+    "elite_deaths": 8,
+    "hallway_deaths": 15,
+    "mean_decision_ms": 8.506168178181872,
+    "truncation_rate": 0.1632362536330743,
+    "hard_truncation_rate": 0.10985206169342146,
+    "mean_upgrades": 7.17,
+    "mean_smiths": 4.69,
+    "mean_rests": 7.8,
+    "act1_elites": 1.52,
+    "mean_deck_size": 26.72,
+    "died_with_potions": 16,
+    "top_killers": [
+     [
+      "Time Eater",
+      13
+     ],
+     [
+      "Collector",
+      11
+     ],
+     [
+      "Awakened One",
+      9
+     ],
+     [
+      "Automaton",
+      7
+     ],
+     [
+      "Donu And Deca",
+      4
+     ],
+     [
+      "Transient",
+      4
+     ],
+     [
+      "Champ",
+      4
+     ],
+     [
+      "Giant Head",
+      4
+     ],
+     [
+      "Hexaghost",
+      4
+     ],
+     [
+      "Slime Boss",
+      2
+     ],
+     [
+      "Spire Growth",
+      2
+     ],
+     [
+      "Nemesis",
+      2
+     ]
+    ],
+    "neow": [
+     [
+      "Neows Lament",
+      16
+     ],
+     [
+      "Whetstone",
+      4
+     ],
+     [
+      "Meal Ticket",
+      3
+     ],
+     [
+      "Bag Of Marbles",
+      2
+     ],
+     [
+      "Regal Pillow",
+      2
+     ],
+     [
+      "Damaru",
+      1
+     ],
+     [
+      "Potion Belt",
+      1
+     ],
+     [
+      "Prayer Wheel",
+      1
+     ]
+    ],
+    "wall_time_seconds": 75.43523409301997
+   }
+  },
+  {
+   "round": 14,
+   "label": "r14 + macro levers 6-7 at full strength (boss relics, block cards +8-11 and block target 5 in Acts 2-3, single Flurry/Consecrate/Crush Joints past Act 1, shop removal first)",
+   "summary": {
+    "episodes": 100,
+    "win_rate": 0.12,
+    "act_1_clear_rate": 0.93,
+    "act_2_clear_rate": 0.56,
+    "act_3_clear_rate": 0.12,
+    "mean_floor": 39.61,
+    "median_floor": 41.0,
+    "boss_deaths": 60,
+    "elite_deaths": 8,
+    "hallway_deaths": 16,
+    "mean_decision_ms": 8.341181035215818,
+    "truncation_rate": 0.15685695731743315,
+    "hard_truncation_rate": 0.09984615384615385,
+    "mean_upgrades": 7.16,
+    "mean_smiths": 4.6,
+    "mean_rests": 7.29,
+    "act1_elites": 1.54,
+    "mean_deck_size": 26.14,
+    "died_with_potions": 17,
+    "top_killers": [
+     [
+      "Time Eater",
+      14
+     ],
+     [
+      "Automaton",
+      14
+     ],
+     [
+      "Collector",
+      10
+     ],
+     [
+      "Champ",
+      7
+     ],
+     [
+      "Donu And Deca",
+      6
+     ],
+     [
+      "Awakened One",
+      5
+     ],
+     [
+      "Hexaghost",
+      4
+     ],
+     [
+      "Reptomancer",
+      3
+     ],
+     [
+      "Four Shapes",
+      3
+     ],
+     [
+      "Cultist And Chosen",
+      2
+     ],
+     [
+      "Book Of Stabbing",
+      2
+     ],
+     [
+      "MYSTERIOUS_SPHERE_EVENT",
+      2
+     ]
+    ],
+    "neow": [
+     [
+      "Neows Lament",
+      16
+     ],
+     [
+      "Whetstone",
+      4
+     ],
+     [
+      "Meal Ticket",
+      3
+     ],
+     [
+      "Bag Of Marbles",
+      2
+     ],
+     [
+      "Regal Pillow",
+      2
+     ],
+     [
+      "Damaru",
+      1
+     ],
+     [
+      "Potion Belt",
+      1
+     ],
+     [
+      "Prayer Wheel",
+      1
+     ]
+    ],
+    "wall_time_seconds": 72.79251646899502
+   }
+  },
+  {
+   "round": 15,
+   "label": "r15 block valuation moderated (+4-7, target 3), Time Warp lost-play cost, Runic Pyramid hand exits",
+   "summary": {
+    "episodes": 100,
+    "win_rate": 0.2,
+    "act_1_clear_rate": 0.94,
+    "act_2_clear_rate": 0.63,
+    "act_3_clear_rate": 0.2,
+    "mean_floor": 41.38,
+    "median_floor": 47.0,
+    "boss_deaths": 57,
+    "elite_deaths": 9,
+    "hallway_deaths": 14,
+    "mean_decision_ms": 8.700792712807026,
+    "truncation_rate": 0.15818265576413681,
+    "hard_truncation_rate": 0.1032297011771808,
+    "mean_upgrades": 7.17,
+    "mean_smiths": 4.83,
+    "mean_rests": 7.62,
+    "act1_elites": 1.54,
+    "mean_deck_size": 26.02,
+    "died_with_potions": 12,
+    "top_killers": [
+     [
+      "Automaton",
+      13
+     ],
+     [
+      "Time Eater",
+      12
+     ],
+     [
+      "Donu And Deca",
+      9
+     ],
+     [
+      "Champ",
+      7
+     ],
+     [
+      "Awakened One",
+      6
+     ],
+     [
+      "Collector",
+      6
+     ],
+     [
+      "Nemesis",
+      4
+     ],
+     [
+      "Hexaghost",
+      4
+     ],
+     [
+      "Maw",
+      3
+     ],
+     [
+      "Spire Growth",
+      2
+     ],
+     [
+      "Book Of Stabbing",
+      2
+     ],
+     [
+      "Transient",
+      2
+     ]
+    ],
+    "neow": [
+     [
+      "Neows Lament",
+      16
+     ],
+     [
+      "Whetstone",
+      4
+     ],
+     [
+      "Meal Ticket",
+      3
+     ],
+     [
+      "Bag Of Marbles",
+      2
+     ],
+     [
+      "Regal Pillow",
+      2
+     ],
+     [
+      "Damaru",
+      1
+     ],
+     [
+      "Potion Belt",
+      1
+     ],
+     [
+      "Prayer Wheel",
+      1
+     ]
+    ],
+    "wall_time_seconds": 80.03906099198502
+   }
+  },
+  {
+   "round": 16,
+   "label": "r16 stage2b final: Hyper Beam block -1.5, Donu 1.2, Curiosity 28, Champ split -35",
+   "summary": {
+    "episodes": 100,
+    "win_rate": 0.22,
+    "act_1_clear_rate": 0.94,
+    "act_2_clear_rate": 0.64,
+    "act_3_clear_rate": 0.22,
+    "mean_floor": 41.49,
+    "median_floor": 47.0,
+    "boss_deaths": 54,
+    "elite_deaths": 10,
+    "hallway_deaths": 14,
+    "mean_decision_ms": 8.724822692564338,
+    "truncation_rate": 0.1580696928014672,
+    "hard_truncation_rate": 0.1038687340057203,
+    "mean_upgrades": 7.17,
+    "mean_smiths": 4.83,
+    "mean_rests": 7.63,
+    "act1_elites": 1.54,
+    "mean_deck_size": 26.06,
+    "died_with_potions": 12,
+    "top_killers": [
+     [
+      "Time Eater",
+      12
+     ],
+     [
+      "Automaton",
+      12
+     ],
+     [
+      "Donu And Deca",
+      8
+     ],
+     [
+      "Champ",
+      7
+     ],
+     [
+      "Collector",
+      6
+     ],
+     [
+      "Awakened One",
+      5
+     ],
+     [
+      "Nemesis",
+      4
+     ],
+     [
+      "Hexaghost",
+      4
+     ],
+     [
+      "Maw",
+      3
+     ],
+     [
+      "Spire Growth",
+      2
+     ],
+     [
+      "Book Of Stabbing",
+      2
+     ],
+     [
+      "Transient",
+      2
+     ]
+    ],
+    "neow": [
+     [
+      "Neows Lament",
+      16
+     ],
+     [
+      "Whetstone",
+      4
+     ],
+     [
+      "Meal Ticket",
+      3
+     ],
+     [
+      "Bag Of Marbles",
+      2
+     ],
+     [
+      "Regal Pillow",
+      2
+     ],
+     [
+      "Damaru",
+      1
+     ],
+     [
+      "Potion Belt",
+      1
+     ],
+     [
+      "Prayer Wheel",
+      1
+     ]
+    ],
+    "wall_time_seconds": 81.14072584500536
+   },
+   "multi_budget": {
+    "note": "Dev seeds 1-100 x search budgets (352,704), (384,768), (416,832): averages butterfly noise. Ablations ran on r15 + Hyper Beam -1.5, before the Donu/Curiosity/Champ knob changes.",
+    "final": {
+     "runs": 300,
+     "win_rate": 0.2167,
+     "act_2_clear_rate": 0.64,
+     "mean_floor": 41.56
+    },
+    "ablation_r15": {
+     "all_levers": {
+      "runs": 300,
+      "win_rate": 0.2033,
+      "act_2_clear_rate": 0.64,
+      "mean_floor": 41.55
+     },
+     "macro_levers_off": {
+      "runs": 300,
+      "win_rate": 0.2133,
+      "act_2_clear_rate": 0.67,
+      "mean_floor": 41.99
+     },
+     "boss_relics_off": {
+      "runs": 300,
+      "win_rate": 0.1967,
+      "act_2_clear_rate": 0.64,
+      "mean_floor": 41.51
+     },
+     "block_change_off": {
+      "runs": 300,
+      "win_rate": 0.2333,
+      "act_2_clear_rate": 0.66,
+      "mean_floor": 41.55
+     }
+    }
+   }
+  }
+ ]
+}

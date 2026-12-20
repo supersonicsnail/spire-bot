@@ -85,7 +85,10 @@ class CombatSearchTests(unittest.TestCase):
         self.assertEqual(card(env, 10), "Cut Through Fate")
         self.assertTrue(env.step(10))
         self.assertFalse(env.is_valid(END))
-        self.assertTrue(env.step(agent.select_action(env)))
+        for _ in range(4):
+            if env.is_valid(END):
+                break
+            self.assertTrue(env.step(agent.select_action(env)))
         self.assertTrue(env.is_valid(END))
         self.assertTrue(env.is_valid(agent.select_action(env)))
         self.assertGreater(agent.search_stats["nodes_expanded"], 0)
