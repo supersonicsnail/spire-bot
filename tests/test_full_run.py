@@ -16,7 +16,8 @@ class FullRunTests(unittest.TestCase):
         meta = agent.combat_agent.metadata
         train, val = map(set, (meta["train_seeds"], meta["val_seeds"]))
         self.assertTrue(train.isdisjoint(val))
-        self.assertEqual(train | val, set(range(1, 601)))
+        # Dev seeds 1-100 and held-out seeds 10001-10500 never reach training.
+        self.assertTrue(all(101 <= s < 10000 for s in train | val))
         fixture = list(combat_starts(27, 3))[-1]
         before = fixture.observe().tobytes()
         rows = [_play(fixture.clone(), policy, True, 500)

@@ -75,9 +75,13 @@ python3 -m venv .cache/figures
 To retrain locally, run these commands with the GPU enabled. The [Colab notebook](notebooks/train_watcher_imitation.ipynb) also accepts the generated dataset.
 
 ```bash
-scripts/dev.sh python scripts/collect.py
-scripts/dev.sh python -m spire_bot.ml.train runs/watcher.npz artifacts/watcher_imitation_best.pt --device cuda --epochs 40 --hidden-dim 192 --batch-size 1024 --lr .002
-mv artifacts/watcher_imitation_best.json results/imitation_training_history.json
+scripts/dev.sh python scripts/collect.py --first 101 --last 1300 --output runs/base.npz
+scripts/dev.sh python -m spire_bot.ml.train runs/base.npz --checkpoint artifacts/watcher_imitation_base.pt --epochs 20
+scripts/dev.sh python scripts/collect.py --first 1301 --last 1900 --output runs/dagger1.npz \
+    --student artifacts/watcher_imitation_base.pt --source 1
+scripts/dev.sh python -m spire_bot.ml.train runs/base.npz runs/dagger1.npz --checkpoint artifacts/watcher_imitation_best.pt \
+    --epochs 20 --hard-weight 3 --history results/imitation_training_history.json
+scripts/dev.sh python scripts/stage3_dev.py --checkpoint artifacts/watcher_imitation_best.pt --label "my run"
 ```
 
 Use development seeds for changes. The second command reproduces both final benchmarks with frozen policies and overwrites the saved results. The chart script can run independently on the committed JSON files.

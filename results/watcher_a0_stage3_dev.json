@@ -1,0 +1,334 @@
+{
+ "description": "Stage 3 pure imitation (zero search fallback) on dev seeds 1-100, A0 Watcher.",
+ "baselines": {
+  "v2_search": {
+   "win_rate": 0.22,
+   "act_1_clear_rate": 0.94,
+   "act_2_clear_rate": 0.64,
+   "mean_floor": 41.49
+  },
+  "v1_imitation_dev": {
+   "mean_floor": 22.43
+  }
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "label": "base imitation: teacher seeds 101-1300, 496k decisions, h128 x2 attention",
+   "checkpoint": "artifacts/watcher_imitation_base.pt",
+   "summary": {
+    "episodes": 100,
+    "win_rate": 0.1,
+    "act_1_clear_rate": 0.85,
+    "act_2_clear_rate": 0.46,
+    "act_3_clear_rate": 0.1,
+    "mean_floor": 34.83,
+    "median_floor": 33.0,
+    "mean_hp_lost_per_combat": 10.625560538116591,
+    "boss_deaths": 41,
+    "elite_deaths": 14,
+    "hallway_deaths": 34,
+    "mean_decision_ms": 2.9659414441187746,
+    "mean_model_decision_ms": 4.301649452473871,
+    "model_actions": 36613,
+    "forced_actions": 1531,
+    "choice_actions": 5509,
+    "top_killers": [
+     [
+      "Collector",
+      10
+     ],
+     [
+      "Transient",
+      8
+     ],
+     [
+      "Automaton",
+      6
+     ],
+     [
+      "Slime Boss",
+      4
+     ],
+     [
+      "Champ",
+      4
+     ],
+     [
+      "The Guardian",
+      4
+     ],
+     [
+      "Awakened One",
+      4
+     ],
+     [
+      "Slavers",
+      3
+     ],
+     [
+      "Three Shapes",
+      3
+     ],
+     [
+      "Donu And Deca",
+      3
+     ]
+    ],
+    "wall_time_seconds": 33.53158097100095
+   },
+   "features": "v3 (superseded by v4 in this commit; checkpoint not kept)"
+  },
+  {
+   "round": 2,
+   "label": "DAgger round 1: + student rollouts on seeds 1301-1900 (197k teacher labels), retrained from scratch",
+   "checkpoint": "artifacts/watcher_imitation_dagger1.pt",
+   "summary": {
+    "episodes": 100,
+    "win_rate": 0.01,
+    "act_1_clear_rate": 0.85,
+    "act_2_clear_rate": 0.42,
+    "act_3_clear_rate": 0.01,
+    "mean_floor": 35.07,
+    "median_floor": 33.0,
+    "mean_hp_lost_per_combat": 10.582214765100671,
+    "boss_deaths": 63,
+    "elite_deaths": 9,
+    "hallway_deaths": 25,
+    "mean_decision_ms": 2.475327092600437,
+    "mean_model_decision_ms": 3.545880962949897,
+    "model_actions": 37239,
+    "forced_actions": 1582,
+    "choice_actions": 5640,
+    "top_killers": [
+     [
+      "Automaton",
+      13
+     ],
+     [
+      "Collector",
+      11
+     ],
+     [
+      "Donu And Deca",
+      10
+     ],
+     [
+      "Awakened One",
+      7
+     ],
+     [
+      "Champ",
+      7
+     ],
+     [
+      "Time Eater",
+      6
+     ],
+     [
+      "Slime Boss",
+      4
+     ],
+     [
+      "Writhing Mass",
+      4
+     ],
+     [
+      "Transient",
+      3
+     ],
+     [
+      "Sentry And Sphere",
+      3
+     ]
+    ],
+    "wall_time_seconds": 29.688295055995695
+   },
+   "features": "v3 (superseded by v4 in this commit; checkpoint not kept)"
+  },
+  {
+   "round": 3,
+   "label": "v4 base imitation: + projected public-evaluator deltas and boss-cycle flags; teacher seeds 101-1300 (496k), h112 x2 attention",
+   "checkpoint": "artifacts/watcher_imitation_base.pt",
+   "summary": {
+    "episodes": 100,
+    "win_rate": 0.09,
+    "act_1_clear_rate": 0.82,
+    "act_2_clear_rate": 0.41,
+    "act_3_clear_rate": 0.09,
+    "mean_floor": 34.29,
+    "median_floor": 33.0,
+    "mean_hp_lost_per_combat": 10.416999429549344,
+    "boss_deaths": 49,
+    "elite_deaths": 12,
+    "hallway_deaths": 28,
+    "mean_decision_ms": 3.19905054636921,
+    "mean_model_decision_ms": 4.603457992490203,
+    "model_actions": 36069,
+    "forced_actions": 1401,
+    "choice_actions": 5265,
+    "top_killers": [
+     [
+      "Automaton",
+      10
+     ],
+     [
+      "Champ",
+      7
+     ],
+     [
+      "Collector",
+      7
+     ],
+     [
+      "Time Eater",
+      6
+     ],
+     [
+      "The Guardian",
+      6
+     ],
+     [
+      "Hexaghost",
+      6
+     ],
+     [
+      "Transient",
+      5
+     ],
+     [
+      "Slavers",
+      4
+     ],
+     [
+      "Donu And Deca",
+      4
+     ],
+     [
+      "Awakened One",
+      4
+     ]
+    ],
+    "wall_time_seconds": 28.923219526011962
+   },
+   "features": "v4"
+  },
+  {
+   "round": 4,
+   "label": "v4 DAgger round 1: + base-policy rollouts on seeds 1301-1900 (202k teacher labels), hard-room loss weight 3, retrained from scratch",
+   "checkpoint": "artifacts/watcher_imitation_dagger1.pt",
+   "summary": {
+    "episodes": 100,
+    "win_rate": 0.04,
+    "act_1_clear_rate": 0.84,
+    "act_2_clear_rate": 0.34,
+    "act_3_clear_rate": 0.04,
+    "mean_floor": 33.62,
+    "median_floor": 33.0,
+    "mean_hp_lost_per_combat": 10.422324510932105,
+    "boss_deaths": 56,
+    "elite_deaths": 11,
+    "hallway_deaths": 27,
+    "mean_decision_ms": 3.1512932958896154,
+    "mean_model_decision_ms": 4.53703796001195,
+    "model_actions": 35757,
+    "forced_actions": 1499,
+    "choice_actions": 5221,
+    "top_killers": [
+     [
+      "Automaton",
+      14
+     ],
+     [
+      "Collector",
+      10
+     ],
+     [
+      "Champ",
+      9
+     ],
+     [
+      "Donu And Deca",
+      7
+     ],
+     [
+      "Hexaghost",
+      7
+     ],
+     [
+      "Writhing Mass",
+      4
+     ],
+     [
+      "Slavers",
+      3
+     ],
+     [
+      "Transient",
+      3
+     ],
+     [
+      "Sentry And Sphere",
+      3
+     ],
+     [
+      "Time Eater",
+      3
+     ]
+    ],
+    "wall_time_seconds": 28.285833104979247
+   },
+   "features": "v4"
+  }
+ ],
+ "final_checkpoint": {
+  "path": "artifacts/watcher_imitation_best.pt",
+  "source_round": 4,
+  "label": "v4 DAgger round 1: + base-policy rollouts on seeds 1301-1900 (202k teacher labels), hard-room loss weight 3, retrained from scratch"
+ },
+ "extra_validation_seeds_2501_2800": {
+  "note": "300 seeds never collected, labelled or trained on (scripts/stage3_dev.py --split val2); used only to compare checkpoints because 100-seed win rates are noisy (SE ~3pp).",
+  "v2_search_teacher": {
+   "win_rate": 0.2133,
+   "act_1_clear_rate": 0.9167,
+   "act_2_clear_rate": 0.56,
+   "mean_floor": 39.61
+  },
+  "v3_base": {
+   "win_rate": 0.0667,
+   "act_1_clear_rate": 0.8267,
+   "act_2_clear_rate": 0.35,
+   "mean_floor": 32.7
+  },
+  "v3_dagger1": {
+   "win_rate": 0.0733,
+   "act_1_clear_rate": 0.85,
+   "act_2_clear_rate": 0.3733,
+   "mean_floor": 33.75
+  },
+  "v4_base": {
+   "win_rate": 0.06,
+   "act_1_clear_rate": 0.8133,
+   "act_2_clear_rate": 0.3467,
+   "mean_floor": 32.3
+  },
+  "v4_base_hard_weight_3": {
+   "win_rate": 0.0667,
+   "act_1_clear_rate": 0.8333,
+   "act_2_clear_rate": 0.37,
+   "mean_floor": 32.84
+  },
+  "v4_dagger1_final": {
+   "win_rate": 0.0767,
+   "act_1_clear_rate": 0.8367,
+   "act_2_clear_rate": 0.3667,
+   "mean_floor": 33.68
+  }
+ },
+ "latency_single_process_cpu": {
+  "checkpoint": "artifacts/watcher_imitation_best.pt",
+  "seeds": "1-5",
+  "mean_model_decision_ms": 2.82,
+  "mean_decision_ms_all_actions": 1.96
+ }
+}

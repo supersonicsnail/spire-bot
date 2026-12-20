@@ -1,3 +1,3 @@
 """Watcher combat imitation. Training from NPZ files needs no simulator."""
 
-FEATURE_VERSION = 2
+FEATURE_VERSION = 4
