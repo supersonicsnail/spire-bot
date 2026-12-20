@@ -6,7 +6,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.ticker import PercentFormatter
+from matplotlib.ticker import MaxNLocator, PercentFormatter
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs/charts"
@@ -61,7 +61,7 @@ def main():
     full = read("heldout_500_fullrun")["agents"]
     combat = read("heldout_500_combat")["agents"]
     history = read("imitation_training_history")
-    fig, (left, right) = panels("How far did each bot get?    /    500 Watcher runs")
+    fig, (left, right) = panels("How far did each bot get?    /    500 held-out runs (seeds 10001–10500)")
     left.set_title("Share of all runs clearing each act")
     for i, (name, color) in enumerate(PALETTE.items()):
         y = [full[name]["summary"][f"act_{act}_clear_rate"] for act in (1, 2, 3)]
@@ -76,7 +76,7 @@ def main():
     bars(right, full, "Mean floor reached", "mean_floor")
     save(fig, "fullrun_progression")
 
-    fig, (left, right) = panels("Same starting positions    /    500 matched fights")
+    fig, (left, right) = panels("Same starting positions    /    500 held-out matched fights")
     bars(left, combat, "Mean HP lost per fight   ↓", "mean_hp_lost_per_combat")
     bars(right, combat, "Survival rate   ↑", "combat_survival_rate", True)
     save(fig, "combat_hp_and_survival")
@@ -95,12 +95,13 @@ def main():
     left.margins(x=.13, y=.22)
     left.set_xlabel("Milliseconds per action · log scale")
     left.set_ylabel("Mean HP lost")
-    right.set_title("Teacher agreement on non-forced actions")
+    right.set_title("Teacher agreement · v4 + DAgger 1")
     for split, label, color in (("train", "Training", INK), ("val", "Validation", PALETTE["Imitation"])):
         right.plot([r["epoch"] for r in history], [r[f"{split}_accuracy"] for r in history],
                    color=color, lw=2.5, label=label)
     right.yaxis.set_major_formatter(PercentFormatter(1))
     right.set_xlabel("Epoch")
+    right.xaxis.set_major_locator(MaxNLocator(integer=True))
     right.legend(frameon=False, loc="lower right")
     save(fig, "ml_speed_vs_quality")
 
